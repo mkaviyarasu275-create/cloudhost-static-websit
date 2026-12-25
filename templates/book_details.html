@@ -1,0 +1,234 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .book-details-container {
+        max-width: 950px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .book-details-card {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 35px;
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 8px 30px rgba(0,0,0,.08);
+    }
+
+    .details-cover {
+        height: 390px;
+        background: linear-gradient(135deg, #eef2ff, #e0f2fe);
+        border-radius: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .details-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
+    .details-cover .default-cover {
+        font-size: 100px;
+    }
+
+    .details-information h1 {
+        color: #1e293b;
+        margin-top: 10px;
+        margin-bottom: 12px;
+    }
+
+    .details-author {
+        color: #64748b;
+        font-size: 17px;
+        margin-bottom: 25px;
+    }
+
+    .details-row {
+        padding: 13px 0;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        color: #334155;
+    }
+
+    .details-row strong {
+        color: #1e293b;
+    }
+
+    .details-category {
+        display: inline-block;
+        background: #ede9fe;
+        color: #6d28d9;
+        padding: 8px 14px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 13px;
+    }
+
+    .details-available {
+        color: #15803d;
+        font-weight: 700;
+    }
+
+    .details-unavailable {
+        color: #dc2626;
+        font-weight: 700;
+    }
+
+    .details-buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .details-buttons a {
+        padding: 12px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 700;
+    }
+
+    .back-books-btn {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .issue-book-btn {
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: white;
+    }
+
+    @media(max-width: 700px) {
+        .book-details-card {
+            grid-template-columns: 1fr;
+            padding: 18px;
+        }
+
+        .details-cover {
+            height: 300px;
+        }
+
+        .details-row {
+            flex-direction: column;
+            gap: 5px;
+        }
+    }
+</style>
+
+<div class="book-details-container">
+
+    <h1>📚 Book Information</h1>
+
+    <p>Complete information about this library book.</p>
+
+    <div class="book-details-card">
+
+        <!-- BOOK COVER -->
+
+        <div class="details-cover">
+
+            {% if book.cover_image %}
+
+                <img
+                    src="{{ url_for('static', filename='images/book_covers/' ~ book.cover_image) }}"
+                    alt="{{ book.title }} cover"
+                >
+
+            {% else %}
+
+                <div class="default-cover">📚</div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- BOOK INFORMATION -->
+
+        <div class="details-information">
+
+            <span class="details-category">
+                {{ book.category or 'General' }}
+            </span>
+
+            <h1>{{ book.title }}</h1>
+
+            <p class="details-author">
+                By {{ book.author }}
+            </p>
+
+            <div class="details-row">
+                <strong>Book ID</strong>
+                <span>{{ book.id }}</span>
+            </div>
+
+            <div class="details-row">
+                <strong>Author</strong>
+                <span>{{ book.author }}</span>
+            </div>
+
+            <div class="details-row">
+                <strong>Category</strong>
+                <span>{{ book.category or 'General' }}</span>
+            </div>
+
+            <div class="details-row">
+                <strong>ISBN</strong>
+                <span>{{ book.isbn or 'N/A' }}</span>
+            </div>
+
+            <div class="details-row">
+                <strong>Total Quantity</strong>
+                <span>{{ book.quantity }}</span>
+            </div>
+
+            <div class="details-row">
+                <strong>Available Copies</strong>
+                <span>{{ book.available }}</span>
+            </div>
+
+            <div class="details-row">
+                <strong>Availability Status</strong>
+
+                {% if book.available > 0 %}
+                    <span class="details-available">✓ Available</span>
+                {% else %}
+                    <span class="details-unavailable">✕ Unavailable</span>
+                {% endif %}
+            </div>
+
+            <div class="details-buttons">
+
+                <a href="{{ url_for('books') }}"
+                   class="back-books-btn">
+                    ← Back to Books
+                </a>
+
+                {% if book.available > 0 %}
+                    <a href="{{ url_for('issue_book') }}"
+                       class="issue-book-btn">
+                        Issue Book →
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

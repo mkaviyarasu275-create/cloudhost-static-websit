@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue History | CloudLibrary</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">📚 CloudLibrary</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/books">Books</a>
+        <a href="/students">Students</a>
+        <a href="/history" class="active">History</a>
+        <a href="/reports">Reports</a>
+    </nav>
+</header>
+
+<section class="history-page">
+
+    <div class="history-heading">
+        <span class="tag">LIBRARY RECORDS</span>
+        <h1>Issue & Return History</h1>
+        <p>Track all issued and returned books.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="history-table-container">
+
+        <div class="history-table-heading">
+            <h2>📋 Transaction Records</h2>
+            <span>{{ issues|length }} Records</span>
+        </div>
+
+        {% if issues %}
+
+        <div class="table-responsive">
+
+            <table class="history-table">
+
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Book</th>
+                        <th>Issue Date</th>
+                        <th>Return Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for issue in issues %}
+
+                    <tr>
+                        <td>
+                            <strong>{{ issue.student.name }}</strong>
+                        </td>
+
+                        <td>{{ issue.book.title }}</td>
+
+                        <td>{{ issue.issue_date }}</td>
+
+                        <td>{{ issue.return_date or 'Not Returned' }}</td>
+
+                        <td>
+                            {% if issue.status == 'Issued' %}
+                                <span class="status-issued">Issued</span>
+                            {% else %}
+                                <span class="status-returned">Returned</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if issue.status == 'Issued' %}
+                            <form action="{{ url_for('return_book', issue_id=issue.id) }}"
+                                  method="POST"
+                                  onsubmit="return confirm('Return this book?');">
+
+                                <button type="submit" class="return-action">
+                                    Return
+                                </button>
+
+                            </form>
+                            {% else %}
+                                <span class="completed-label">Completed ✓</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-books">
+            <div style="font-size: 45px;">📚</div>
+            <h3>No History Available</h3>
+            <p>Book issue records will appear here.</p>
+            <a href="/issue-book" class="primary-btn">
+                Issue Your First Book
+            </a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 CloudLibrary Management System</p>
+</footer>
+
+</body>
+</html>

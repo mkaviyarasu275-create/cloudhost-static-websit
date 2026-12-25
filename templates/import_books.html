@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Books | CloudLibrary</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">📚 CloudLibrary</div>
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('books') }}">Books</a>
+    </nav>
+</header>
+
+<main class="add-book-page">
+    <div class="form-container">
+
+        <h1 class="form-heading">📥 Import Books</h1>
+        <p>Upload a CSV file to add multiple books at once.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form action="{{ url_for('import_books') }}"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label>Select CSV File</label>
+                <input type="file"
+                       name="file"
+                       accept=".csv"
+                       required>
+            </div>
+
+            <button type="submit" class="issue-submit">
+                Upload Books
+            </button>
+        </form>
+
+        <hr>
+
+        <h3>CSV Format</h3>
+        <p>Your CSV file must contain these column names:</p>
+
+        <pre>title,author,category,isbn,quantity
+Python Programming,Reema Thareja,Programming,123456789,5
+Database Systems,Elmasri,Database,987654321,10</pre>
+
+        <a href="{{ url_for('books') }}">← Back to Books</a>
+
+    </div>
+</main>
+
+</body>
+</html>

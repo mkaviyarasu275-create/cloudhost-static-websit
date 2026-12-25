@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Students | CloudLibrary</title>
+
+    <!-- CSS CONNECTION -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+<header class="navbar">
+    <h2>📚 CloudLibrary</h2>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/books">Books</a>
+        <a href="/students">Students</a>
+        <a href="/history">History</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <h1>👨‍🎓 Student Management</h1>
+    <p>Add and manage library students.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- ADD STUDENT FORM -->
+    <section class="card">
+
+        <h2>➕ Add New Student</h2>
+
+        <form action="{{ url_for('add_student') }}"
+              method="POST"
+              id="studentForm">
+
+            <label>Student Name</label>
+
+            <input
+                type="text"
+                name="name"
+                id="studentName"
+                placeholder="Enter student name"
+                required
+            >
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                name="email"
+                id="studentEmail"
+                placeholder="Enter email address"
+                required
+            >
+
+            <label>Department</label>
+
+            <select name="department" id="studentDepartment" required>
+
+                <option value="">Select Department</option>
+                <option value="CSE">Computer Science and Engineering</option>
+                <option value="IT">Information Technology</option>
+                <option value="ECE">Electronics and Communication</option>
+                <option value="EEE">Electrical and Electronics</option>
+                <option value="MECH">Mechanical Engineering</option>
+                <option value="CIVIL">Civil Engineering</option>
+                <option value="AI & DS">Artificial Intelligence and Data Science</option>
+
+            </select>
+
+            <button type="submit">
+                ➕ Add Student
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- STUDENT LIST -->
+    <section class="card">
+
+        <h2>📋 Registered Students ({{ students|length }})</h2>
+
+        <!-- STUDENT SEARCH -->
+        <input
+            type="text"
+            id="studentSearch"
+            placeholder="🔍 Search by name, email or department..."
+        >
+
+        <table id="studentTable">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for student in students %}
+
+                <tr>
+                    <td>{{ student.id }}</td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.department }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="4">No students registered yet.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <p id="noStudentResult" style="display:none;">
+            No matching students found.
+        </p>
+
+    </section>
+
+</main>
+
+<!-- JAVASCRIPT CONNECTION -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

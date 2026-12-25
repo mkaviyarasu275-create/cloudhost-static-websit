@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Book Search | CloudLibrary</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .books-action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .import-books-btn,
+        .add-new-book-btn {
+            display: inline-block;
+            padding: 15px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+        }
+
+        .import-books-btn {
+            background: linear-gradient(135deg, #06b6d4, #2563eb);
+        }
+
+        .add-new-book-btn {
+            background: linear-gradient(135deg, #7c3aed, #9333ea);
+        }
+
+        .books-alert {
+            padding: 13px 18px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        .advanced-search-panel {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            margin: 25px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,.07);
+        }
+
+        .advanced-search-panel h2 {
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .search-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .search-field label {
+            font-weight: 700;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .search-field input,
+        .search-field select {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: white;
+            color: #1e293b;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .search-field input:focus,
+        .search-field select:focus {
+            outline: none;
+            border-color: #6366f1;
+        }
+
+        .search-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .search-submit-btn,
+        .clear-search-btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .search-submit-btn {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+        }
+
+        .clear-search-btn {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 35px 0;
+        }
+
+        .pagination a {
+            padding: 12px 22px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .pagination span {
+            padding: 12px 18px;
+            background: #e0f2fe;
+            color: #1e3a8a;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .pagination-info {
+            text-align: center;
+            margin: 20px 0;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 35px;
+            color: #64748b;
+            grid-column: 1 / -1;
+        }
+
+        .availability-label {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #dcfce7;
+            color: #166534;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .unavailable-label {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* BOOK COVER IMAGE */
+
+        .library-book {
+            overflow: hidden;
+            background: white;
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.08);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .library-book:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0,0,0,.13);
+        }
+
+        .book-cover-container {
+            width: 100%;
+            height: 230px;
+            background: linear-gradient(135deg, #eef2ff, #e0f2fe);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .book-cover-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .default-book-cover {
+            font-size: 75px;
+        }
+
+        .library-book h3 {
+            margin: 12px 0 7px;
+            color: #1e293b;
+            font-size: 18px;
+        }
+
+        .library-book p {
+            color: #64748b;
+        }
+
+        .category-label {
+            display: inline-block;
+            background: #ede9fe;
+            color: #6d28d9;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .book-info {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-top: 12px;
+            font-size: 13px;
+            color: #64748b;
+            overflow-wrap: anywhere;
+        }
+
+        .book-details-btn {
+            display: block;
+            text-align: center;
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        @media(max-width: 600px) {
+            .search-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .advanced-search-panel {
+                padding: 17px;
+            }
+
+            .books-action-buttons a {
+                width: 100%;
+                text-align: center;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">📚 CloudLibrary</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/books">Books</a>
+        <a href="/students">Students</a>
+        <a href="/history">History</a>
+    </nav>
+</header>
+
+<section class="books-page">
+
+    <div class="books-heading">
+        <div>
+            <span class="tag">DIGITAL COLLECTION</span>
+            <h1>Our Book Collection 📚</h1>
+            <p>Explore and manage your library books.</p>
+        </div>
+    </div>
+
+    <div class="books-action-buttons">
+        <a href="/import-books" class="import-books-btn">
+            📥 IMPORT BOOKS (CSV)
+        </a>
+
+        <a href="/add-book" class="add-new-book-btn">
+            + ADD NEW BOOK
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="books-alert">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="advanced-search-panel">
+
+        <h2>🔍 Advanced Book Search</h2>
+
+        <form action="{{ url_for('books') }}" method="GET">
+
+            <div class="search-grid">
+
+                <div class="search-field">
+                    <label>Search Books</label>
+                    <input type="text"
+                           name="search"
+                           value="{{ search }}"
+                           placeholder="Title, author, ISBN or category...">
+                </div>
+
+                <div class="search-field">
+                    <label>Book Category</label>
+                    <select name="category">
+                        <option value="">All Categories</option>
+
+                        {% for cat in categories %}
+                            <option value="{{ cat }}"
+                                {% if category == cat %}selected{% endif %}>
+                                {{ cat }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="search-field">
+                    <label>Availability</label>
+                    <select name="availability">
+                        <option value="">All Books</option>
+
+                        <option value="available"
+                            {% if availability == "available" %}selected{% endif %}>
+                            Available
+                        </option>
+
+                        <option value="unavailable"
+                            {% if availability == "unavailable" %}selected{% endif %}>
+                            Unavailable
+                        </option>
+                    </select>
+                </div>
+
+                <div class="search-field">
+                    <label>Sort Books By</label>
+                    <select name="sort">
+                        <option value="newest"
+                            {% if sort == "newest" %}selected{% endif %}>
+                            Newest First
+                        </option>
+
+                        <option value="oldest"
+                            {% if sort == "oldest" %}selected{% endif %}>
+                            Oldest First
+                        </option>
+
+                        <option value="title"
+                            {% if sort == "title" %}selected{% endif %}>
+                            Book Title A-Z
+                        </option>
+
+                        <option value="author"
+                            {% if sort == "author" %}selected{% endif %}>
+                            Author A-Z
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="search-buttons">
+                <button type="submit" class="search-submit-btn">
+                    🔍 Search Books
+                </button>
+
+                <a href="{{ url_for('books') }}" class="clear-search-btn">
+                    ✖ Reset Filters
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+    <p class="pagination-info">
+        Showing {{ books|length }} books on this page
+        | Total Matching Books: {{ total_results }}
+
+        {% if search %}
+            | Search: "{{ search }}"
+        {% endif %}
+    </p>
+
+    <!-- BOOK GRID -->
+
+    <div class="books-grid" id="booksGrid">
+
+        {% for book in books %}
+
+        <div class="library-book">
+
+            <!-- BOOK COVER -->
+
+            <div class="book-cover-container">
+
+                {% if book.cover_image %}
+
+                    <img
+                        src="{{ url_for('static', filename='images/book_covers/' ~ book.cover_image) }}"
+                        alt="{{ book.title }} cover"
+                        class="book-cover-image"
+                        loading="lazy"
+                    >
+
+                {% else %}
+
+                    <div class="default-book-cover">📚</div>
+
+                {% endif %}
+
+            </div>
+
+            <span class="category-label">
+                {{ book.category or 'General' }}
+            </span>
+
+            <h3>{{ book.title }}</h3>
+
+            <p>By {{ book.author }}</p>
+
+            <div class="book-info">
+                <span>ISBN: {{ book.isbn or 'N/A' }}</span>
+                <span>Available: {{ book.available }}</span>
+                <span>Total Copies: {{ book.quantity }}</span>
+            </div>
+
+            {% if book.available > 0 %}
+
+                <span class="availability-label">
+                    ✓ Available
+                </span>
+
+            {% else %}
+
+                <span class="availability-label unavailable-label">
+                    ✕ Unavailable
+                </span>
+
+            {% endif %}
+
+            <a href="{{ url_for('book_details', book_id=book.id) }}"
+               class="book-details-btn">
+                View Details →
+            </a>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-results">
+            <div style="font-size:50px;">📚</div>
+            <h2>No Matching Books Found</h2>
+            <p>Try another title, author, ISBN or category.</p>
+
+            <a href="{{ url_for('books') }}" class="clear-search-btn">
+                Show All Books
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% if pagination and pagination.pages > 1 %}
+
+    <div class="pagination">
+
+        {% if pagination.has_prev %}
+            <a href="{{ url_for(
+                'books',
+                page=pagination.prev_num,
+                search=search,
+                category=category,
+                availability=availability,
+                sort=sort
+            ) }}">
+                ← Previous
+            </a>
+        {% endif %}
+
+        <span>
+            Page {{ pagination.page }} of {{ pagination.pages }}
+        </span>
+
+        {% if pagination.has_next %}
+            <a href="{{ url_for(
+                'books',
+                page=pagination.next_num,
+                search=search,
+                category=category,
+                availability=availability,
+                sort=sort
+            ) }}">
+                Next →
+            </a>
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+<footer>
+    <p>© 2026 CloudLibrary Management System</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

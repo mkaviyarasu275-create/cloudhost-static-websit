@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud Library Management System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* LOGO */
+        .navbar .logo {
+            font-size: 28px;
+            font-weight: 800;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        /* NAV LINKS */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a span {
+            font-size: 18px;
+        }
+
+        .nav-links a:hover {
+            color: #818cf8;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            color: #818cf8;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="home-page">
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <!-- LOGO -->
+        <a href="{{ url_for('index') }}" class="logo">
+            📚 CloudLibrary
+        </a>
+
+        <!-- NAVIGATION -->
+        <nav class="nav-links">
+
+            <a href="{{ url_for('index') }}" class="active">
+                <span>🏠</span> Home
+            </a>
+
+            <a href="{{ url_for('dashboard') }}">
+                <span>📊</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('books') }}">
+                <span>📚</span> Books
+            </a>
+
+            <a href="{{ url_for('students') }}">
+                <span>🎓</span> Students
+            </a>
+
+            <a href="{{ url_for('history') }}">
+                <span>📜</span> History
+            </a>
+
+            <a href="{{ url_for('reports') }}">
+                <span>📈</span> Reports
+            </a>
+
+        </nav>
+
+        <!-- EXPLORE BUTTON -->
+        <a href="{{ url_for('dashboard') }}" class="btn-primary">
+            Explore Library →
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="tag">
+                    ✨ SMART DIGITAL LIBRARY
+                </span>
+
+                <h1>
+                    Discover Knowledge.<br>
+                    <span>Explore The World.</span>
+                </h1>
+
+                <p>
+                    Manage books, track borrowed resources and explore
+                    a smarter digital library experience with our
+                    Cloud-Based Library Management System.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="{{ url_for('books') }}" class="btn-primary">
+                        Explore Books →
+                    </a>
+
+                    <a href="{{ url_for('dashboard') }}" class="btn-secondary">
+                        View Dashboard
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-image">
+
+                <div class="book-card">
+
+                    <div class="book-icon">📖</div>
+
+                    <h2>Digital Library</h2>
+
+                    <p>Knowledge at your fingertips</p>
+
+                    <div class="book-stats">
+
+                        <div>
+                            <h3>24/7</h3>
+                            <small>Access</small>
+                        </div>
+
+                        <div>
+                            <h3>∞</h3>
+                            <small>Knowledge</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACCESS SECTION -->
+        <section class="quick-access">
+
+            <div class="quick-heading">
+
+                <span>LIBRARY MANAGEMENT</span>
+
+                <h2>Explore Your Library</h2>
+
+                <p>
+                    Manage your complete digital library from one place.
+                </p>
+
+            </div>
+
+
+            <div class="quick-grid">
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="quick-card dashboard-card">
+
+                    <div class="quick-icon">📊</div>
+
+                    <h3>Dashboard</h3>
+
+                    <p>
+                        View library overview, statistics and activities.
+                    </p>
+
+                    <span>Explore Dashboard →</span>
+
+                </a>
+
+
+                <a href="{{ url_for('books') }}"
+                   class="quick-card books-card">
+
+                    <div class="quick-icon">📚</div>
+
+                    <h3>Books Collection</h3>
+
+                    <p>
+                        Explore, add and manage all library books.
+                    </p>
+
+                    <span>Explore Books →</span>
+
+                </a>
+
+
+                <a href="{{ url_for('students') }}"
+                   class="quick-card students-card">
+
+                    <div class="quick-icon">🎓</div>
+
+                    <h3>Students</h3>
+
+                    <p>
+                        Manage student records and information.
+                    </p>
+
+                    <span>View Students →</span>
+
+                </a>
+
+
+                <a href="{{ url_for('history') }}"
+                   class="quick-card history-card">
+
+                    <div class="quick-icon">📜</div>
+
+                    <h3>History</h3>
+
+                    <p>
+                        Track previous book issue and return records.
+                    </p>
+
+                    <span>View History →</span>
+
+                </a>
+
+
+                <a href="{{ url_for('reports') }}"
+                   class="quick-card reports-card">
+
+                    <div class="quick-icon">📈</div>
+
+                    <h3>Reports</h3>
+
+                    <p>
+                        View library reports and borrowing information.
+                    </p>
+
+                    <span>View Reports →</span>
+
+                </a>
+
+
+                <a href="{{ url_for('issue_book') }}"
+                   class="quick-card issue-card">
+
+                    <div class="quick-icon">📖</div>
+
+                    <h3>Issue & Return</h3>
+
+                    <p>
+                        Manage book borrowing and return activities.
+                    </p>
+
+                    <span>Manage Books →</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES SECTION -->
+        <section class="features">
+
+            <div class="section-heading">
+
+                <span>OUR SERVICES</span>
+
+                <h2>Everything Your Library Needs</h2>
+
+                <p>
+                    Simple tools to manage your digital library.
+                </p>
+
+            </div>
+
+
+            <div class="feature-grid">
+
+                <a href="{{ url_for('books') }}" class="feature-card">
+
+                    <div class="feature-icon">📚</div>
+
+                    <h3>Book Management</h3>
+
+                    <p>
+                        Add, organize and manage your book collection.
+                    </p>
+
+                </a>
+
+
+                <a href="{{ url_for('books') }}" class="feature-card">
+
+                    <div class="feature-icon">🔍</div>
+
+                    <h3>Smart Search</h3>
+
+                    <p>
+                        Find books easily using titles and categories.
+                    </p>
+
+                </a>
+
+
+                <a href="{{ url_for('students') }}" class="feature-card">
+
+                    <div class="feature-icon">🎓</div>
+
+                    <h3>Student Records</h3>
+
+                    <p>
+                        Maintain student information in one place.
+                    </p>
+
+                </a>
+
+
+                <a href="{{ url_for('issue_book') }}" class="feature-card">
+
+                    <div class="feature-icon">📖</div>
+
+                    <h3>Issue & Return</h3>
+
+                    <p>
+                        Manage book borrowing and returning records.
+                    </p>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 CloudLibrary Management System |
+            Built with Flask
+        </p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Return Book | CloudLibrary</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">📚 CloudLibrary</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/books">Books</a>
+        <a href="/students">Students</a>
+        <a href="/history">History</a>
+    </nav>
+</header>
+
+<section class="return-page">
+
+    <div class="return-container">
+
+        <div class="return-heading">
+            <div class="return-icon">↩️</div>
+            <span class="tag">LIBRARY SERVICES</span>
+            <h1>Return a Book</h1>
+            <p>Manage issued books and update their return status.</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="return-info">
+            <h3>📋 Return Process</h3>
+            <p>
+                Open the issue history and select the book you want to return.
+                The available book quantity will be updated automatically.
+            </p>
+        </div>
+
+        <a href="/history" class="primary-btn return-button">
+            View Issued Books →
+        </a>
+
+        <a href="/dashboard" class="cancel-btn return-back">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 CloudLibrary Management System</p>
+</footer>
+
+</body>
+</html>

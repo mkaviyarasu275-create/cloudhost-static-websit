@@ -1,0 +1,480 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.dashboard {
+    padding: 30px;
+    max-width: 1400px;
+    margin: auto;
+    background: #f8fafc;
+    min-height: 100vh;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+    color: #172554;
+    margin-bottom: 5px;
+}
+
+.dashboard-header p {
+    color: #64748b;
+}
+
+.dashboard-btn {
+    background: #635bff;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+    border: 1px solid #e2e8f0;
+}
+
+.stat-card .icon {
+    font-size: 30px;
+}
+
+.stat-card h3 {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.stat-card h2 {
+    color: #172554;
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.stat-card p {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 15px rgba(0,0,0,.04);
+    margin-bottom: 22px;
+    min-width: 0;
+}
+
+.panel h2 {
+    color: #172554;
+    font-size: 19px;
+    margin-bottom: 22px;
+}
+
+.chart-row {
+    margin-bottom: 19px;
+}
+
+.chart-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    color: #475569;
+    font-size: 13px;
+}
+
+.progress {
+    height: 11px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg,#635bff,#06b6d4);
+    border-radius: 20px;
+}
+
+.month-chart {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 190px;
+    gap: 12px;
+    padding-top: 15px;
+}
+
+.month-column {
+    flex: 1;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.month-bar {
+    width: 65%;
+    min-height: 4px;
+    background: linear-gradient(#635bff,#06b6d4);
+    border-radius: 8px 8px 0 0;
+}
+
+.month-column span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.month-column strong {
+    color: #172554;
+    font-size: 12px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+    text-align: left;
+    padding: 13px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+}
+
+.data-table th {
+    color: #64748b;
+    background: #f8fafc;
+}
+
+.data-table td {
+    color: #334155;
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status.issued {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+}
+
+.quick-actions a {
+    display: block;
+    text-decoration: none;
+    color: #334155;
+    background: #f1f5f9;
+    padding: 17px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.quick-actions a:hover {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+.empty {
+    color: #94a3b8;
+    padding: 15px 0;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+@media(max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    .dashboard {
+        padding: 15px;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    .stat-card {
+        padding: 15px;
+    }
+    .stat-card h2 {
+        font-size: 23px;
+    }
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<div class="dashboard">
+
+    <div class="dashboard-header">
+        <div>
+            <h1>📊 Advanced Dashboard</h1>
+            <p>Welcome to Cloud Library Management System</p>
+        </div>
+
+        <a href="{{ url_for('books') }}" class="dashboard-btn">
+            + Explore Books
+        </a>
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="icon">📚</div>
+            <h3>Total Book Titles</h3>
+            <h2>{{ total_books }}</h2>
+            <p>{{ total_copies }} total copies</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon">👨‍🎓</div>
+            <h3>Total Students</h3>
+            <h2>{{ total_students }}</h2>
+            <p>Registered students</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon">📖</div>
+            <h3>Issued Books</h3>
+            <h2>{{ issued_books }}</h2>
+            <p>Currently issued records</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="icon">✅</div>
+            <h3>Available Copies</h3>
+            <h2>{{ available_books }}</h2>
+            <p>Ready for borrowing</p>
+        </div>
+
+    </div>
+
+    <!-- Charts -->
+
+    <div class="dashboard-grid">
+
+        <div class="panel">
+            <h2>📈 Monthly Issue Statistics</h2>
+
+            <div class="month-chart">
+                {% for item in monthly_issues %}
+                <div class="month-column">
+                    <strong>{{ item.count }}</strong>
+                    <div class="month-bar"
+                         style="height: {{ item.percentage }}%;">
+                    </div>
+                    <span>{{ item.month }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>📂 Category Distribution</h2>
+
+            {% for category in categories %}
+            <div class="chart-row">
+
+                <div class="chart-info">
+                    <span>{{ category.name }}</span>
+                    <strong>{{ category.count }}</strong>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-fill"
+                         style="width: {{ category.percentage }}%;">
+                    </div>
+                </div>
+
+            </div>
+            {% else %}
+            <p class="empty">No category data available.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <!-- Quick Actions and Low Stock -->
+
+    <div class="dashboard-grid">
+
+        <div class="panel">
+            <h2>⚡ Quick Actions</h2>
+
+            <div class="quick-actions">
+                <a href="{{ url_for('books') }}">📚 View All Books</a>
+                <a href="{{ url_for('students') }}">👨‍🎓 Students</a>
+                <a href="{{ url_for('add_book') }}">➕ Add New Book</a>
+                <a href="{{ url_for('issue_book') }}">📖 Issue Book</a>
+                <a href="{{ url_for('history') }}">📋 Issue History</a>
+                <a href="{{ url_for('reports') }}">📊 View Reports</a>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>⚠️ Low Stock Books</h2>
+
+            {% for book in low_stock_books %}
+            <div class="chart-row">
+                <div class="chart-info">
+                    <span>{{ book.title }}</span>
+                    <strong>{{ book.available }} left</strong>
+                </div>
+                <div class="progress">
+                    <div class="progress-fill"
+                         style="width: {{ (book.available / 2 * 100) if book.available else 0 }}%;">
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <p class="empty">No low-stock books found.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <!-- Recent Issues -->
+
+    <div class="panel">
+        <h2>📋 Recent Book Issues</h2>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Book</th>
+                        <th>Student</th>
+                        <th>Issue Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for issue in recent_issues %}
+                    <tr>
+                        <td>
+                            {{ issue.book.title if issue.book else "N/A" }}
+                        </td>
+
+                        <td>
+                            {{ issue.student.name if issue.student else "N/A" }}
+                        </td>
+
+                        <td>
+                            {{ issue.issue_date.strftime('%d-%m-%Y') if issue.issue_date else "N/A" }}
+                        </td>
+
+                        <td>
+                            {% if issue.status == "Issued" %}
+                                <span class="status issued">Issued</span>
+                            {% else %}
+                                <span class="status">Returned</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="empty">
+                            No issue records available.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Recent Students -->
+
+    <div class="panel">
+        <h2>👨‍🎓 Recent Students</h2>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in recent_students %}
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.department }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="empty">
+                            No students registered yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="text-align:center; color:#94a3b8; padding:20px;">
+        © 2026 Cloud Library Management System
+    </div>
+
+</div>
+
+{% endblock %}

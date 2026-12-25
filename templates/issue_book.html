@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue Book | CloudLibrary</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .issue-page {
+            min-height: 80vh;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .issue-container {
+            width: 100%;
+            max-width: 550px;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.10);
+            position: relative;
+            z-index: 1;
+        }
+
+        .issue-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .issue-heading h1 {
+            color: #172554;
+            margin: 12px 0;
+        }
+
+        .issue-icon {
+            font-size: 45px;
+        }
+
+        .issue-heading p {
+            color: #64748b;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: 600;
+            color: #172554;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 15px;
+            background: #f8fafc;
+            cursor: pointer;
+        }
+
+        .issue-note {
+            background: #eff6ff;
+            padding: 15px;
+            border-radius: 10px;
+            color: #1e40af;
+            margin-bottom: 25px;
+        }
+
+        .issue-submit {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #635bff, #06b6d4);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+            z-index: 20;
+            pointer-events: auto;
+        }
+
+        .issue-submit:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .alert {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .alert.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .alert.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        @media(max-width: 600px) {
+            .issue-container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">📚 CloudLibrary</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/books">Books</a>
+        <a href="/students">Students</a>
+        <a href="/history">History</a>
+    </nav>
+</header>
+
+<section class="issue-page">
+
+    <div class="issue-container">
+
+        <div class="issue-heading">
+            <div class="issue-icon">📖</div>
+            <span class="tag">LIBRARY SERVICES</span>
+            <h1>Issue a Book</h1>
+            <p>Select a student and a book to create an issue record.</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        {% if students and books %}
+
+        <form action="{{ url_for('issue_book') }}" method="POST">
+
+            <div class="form-group">
+                <label>Select Student *</label>
+
+                <select name="student_id" required>
+                    <option value="">Choose Student</option>
+
+                    {% for student in students %}
+                    <option value="{{ student.id }}">
+                        {{ student.name }} - {{ student.department }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Select Book *</label>
+
+                <select name="book_id" required>
+                    <option value="">Choose Book</option>
+
+                    {% for book in books %}
+                        {% if book.available > 0 %}
+                        <option value="{{ book.id }}">
+                            {{ book.title }} (Available: {{ book.available }})
+                        </option>
+                        {% endif %}
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="issue-note">
+                <strong>Important:</strong>
+                Only available books can be issued.
+            </div>
+
+            <button type="submit" class="issue-submit">
+                Issue Book Now →
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <div class="issue-note">
+            <h3>⚠️ Cannot Issue Book</h3>
+            <p>Please add at least one student and one available book.</p>
+            <a href="/books">View Books</a>
+            <br><br>
+            <a href="/students">View Students</a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 CloudLibrary Management System</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud Library Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* NAVBAR */
+        .main-navbar {
+            background: #0b1220;
+            padding: 18px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #263449;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* LOGO */
+        .navbar-logo {
+            color: #818cf8;
+            font-size: 28px;
+            font-weight: 800;
+            text-decoration: none;
+            white-space: nowrap;
+            letter-spacing: -1px;
+        }
+
+        /* NAVIGATION LINKS */
+        .navbar-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .navbar-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+        }
+
+        .navbar-links a:hover {
+            color: #818cf8;
+            transform: translateY(-2px);
+        }
+
+        .nav-icon {
+            font-size: 19px;
+        }
+
+        /* THEME BUTTON */
+        .theme-toggle {
+            background: #263449;
+            color: #ffffff;
+            border: 1px solid #475569;
+            padding: 10px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .theme-toggle:hover {
+            background: #4f46e5;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--secondary-text, #64748b);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 800px) {
+            .main-navbar {
+                justify-content: center;
+            }
+
+            .navbar-links {
+                justify-content: center;
+                gap: 18px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .main-navbar {
+                flex-direction: column;
+                padding: 16px;
+            }
+
+            .navbar-links {
+                gap: 12px;
+            }
+
+            .navbar-links a {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="light">
+
+    <!-- NAVBAR -->
+    <nav class="main-navbar">
+
+        <!-- LOGO -->
+        <a href="{{ url_for('index') }}" class="navbar-logo">
+            📚 CloudLibrary
+        </a>
+
+        <!-- NAVIGATION -->
+        <div class="navbar-links">
+
+            <a href="{{ url_for('index') }}">
+                <span class="nav-icon">🏠</span>
+                Home
+            </a>
+
+            <a href="{{ url_for('dashboard') }}">
+                <span class="nav-icon">📊</span>
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('books') }}">
+                <span class="nav-icon">📚</span>
+                Books
+            </a>
+
+            <a href="{{ url_for('students') }}">
+                <span class="nav-icon">🎓</span>
+                Students
+            </a>
+
+        </div>
+
+        <!-- DARK / LIGHT MODE -->
+        <button id="themeToggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Switch color theme">
+            🌙 Dark Mode
+        </button>
+
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 Cloud Library Management System
+    </footer>
+
+    <!-- EXISTING JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <!-- THEME SWITCHER -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const toggleButton =
+                document.getElementById("themeToggle");
+
+            function applyTheme(theme) {
+
+                document.body.setAttribute("data-theme", theme);
+
+                if (theme === "dark") {
+                    toggleButton.textContent = "☀️ Light Mode";
+                } else {
+                    toggleButton.textContent = "🌙 Dark Mode";
+                }
+
+                localStorage.setItem("library-theme", theme);
+            }
+
+            const savedTheme =
+                localStorage.getItem("library-theme") || "light";
+
+            applyTheme(savedTheme);
+
+            toggleButton.addEventListener("click", function () {
+
+                const currentTheme =
+                    document.body.getAttribute("data-theme");
+
+                const newTheme =
+                    currentTheme === "dark" ? "light" : "dark";
+
+                applyTheme(newTheme);
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .edit-container {
+        max-width: 650px;
+        margin: 40px auto;
+        padding: 25px;
+    }
+
+    .edit-card {
+        background: white;
+        padding: 30px;
+        border-radius: 18px;
+        box-shadow: 0 5px 25px rgba(0,0,0,.08);
+    }
+
+    .edit-card h1 {
+        color: #1e293b;
+        margin-bottom: 10px;
+    }
+
+    .edit-group {
+        margin: 18px 0;
+    }
+
+    .edit-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 700;
+        color: #334155;
+    }
+
+    .edit-group input,
+    .edit-group select {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        box-sizing: border-box;
+    }
+
+    .current-cover {
+        width: 150px;
+        height: 190px;
+        object-fit: contain;
+        background: #eef2ff;
+        padding: 8px;
+        border-radius: 12px;
+    }
+
+    .edit-submit {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+    }
+
+    .edit-back {
+        display: block;
+        text-align: center;
+        margin-top: 18px;
+        color: #475569;
+        text-decoration: none;
+    }
+
+    .edit-alert {
+        padding: 12px;
+        margin: 12px 0;
+        border-radius: 8px;
+        background: #fee2e2;
+        color: #991b1b;
+    }
+</style>
+
+<div class="edit-container">
+
+    <div class="edit-card">
+
+        <h1>✏️ Edit Book</h1>
+        <p>Update your library book information.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="edit-alert">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST"
+              enctype="multipart/form-data"
+              action="{{ url_for('edit_book', book_id=book.id) }}">
+
+            <div class="edit-group">
+                <label>Book Title *</label>
+                <input type="text" name="title"
+                       value="{{ book.title }}" required>
+            </div>
+
+            <div class="edit-group">
+                <label>Author Name *</label>
+                <input type="text" name="author"
+                       value="{{ book.author }}" required>
+            </div>
+
+            <div class="edit-group">
+                <label>Category *</label>
+                <input type="text" name="category"
+                       value="{{ book.category }}" required>
+            </div>
+
+            <div class="edit-group">
+                <label>ISBN Number</label>
+                <input type="text" name="isbn"
+                       value="{{ book.isbn or '' }}">
+            </div>
+
+            <div class="edit-group">
+                <label>Total Quantity *</label>
+                <input type="number" name="quantity"
+                       value="{{ book.quantity }}" min="0" required>
+                <small>Currently issued: {{ book.quantity - book.available }}</small>
+            </div>
+
+            <div class="edit-group">
+                <label>Current Book Cover</label>
+
+                {% if book.cover_image %}
+                    <img class="current-cover"
+                         src="{{ url_for('static', filename='images/book_covers/' ~ book.cover_image) }}"
+                         alt="Current book cover">
+                {% else %}
+                    <p>📚 No cover image uploaded.</p>
+                {% endif %}
+            </div>
+
+            <div class="edit-group">
+                <label>Upload New Cover (Optional)</label>
+                <input type="file" name="cover_image"
+                       accept=".jpg,.jpeg,.png,.webp">
+            </div>
+
+            <button type="submit" class="edit-submit">
+                💾 Update Book
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('book_details', book_id=book.id) }}"
+           class="edit-back">
+            ← Cancel and Go Back
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
